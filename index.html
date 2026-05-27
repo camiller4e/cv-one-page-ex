@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Website</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f5f5f3;
+      --text: #111;
+      --muted: #888;
+      --accent: #2a2a2a;
+      --border: #ddd;
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Modern Sans Light', monospace;
+      min-height: 100vh;
+      padding: 0 2rem;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Roboto Black', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover { color: var(--muted); }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      /* align-items: center; */
+      padding: 5rem 0 4rem;
+      max-width: 1500px;
+      margin: 0 auto;
+    }
+
+    .hero-text h1 {
+      font-family: 'Arial', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.6s ease forwards 0.1s;
+    }
+
+    .hero-text p {
+      font-family: 'Arial', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 400;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.6s ease forwards 0.25s;
+    }
+
+    .hero-image {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.6s ease forwards 0.4s;
+    }
+
+    .hero-image figure {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 2px;
+      filter: saturate(0.95);
+    }
+
+    .hero-image figcaption {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+    }
+
+    /* WORK EXPERIENCE */
+    .experience {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 0 5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 0.55s;
+    }
+
+    .experience-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .experience-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .experience-list li {
+      font-size: 0.88rem;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .experience-list .role { color: var(--text); }
+    .experience-list .arrow { color: var(--muted); margin: 0 0.3rem; }
+    .experience-list .company { color: var(--text); }
+    .experience-list .year { color: var(--muted); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 700px) {
+      body { padding: 0 1.2rem; }
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        padding: 3rem 0 2.5rem;
+      }
+      .hero-text h1 { font-size: 1.8rem; }
+      .hero-text p { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="#">Campbell Rowan-Miller: The Website</a>
+    <ul class="nav-links">
+      <li><a href="#">Github</a></li>
+      <li><a href="#">Links</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Hello weary traveller of the Internet. My name is Campbell and I make websites.</h1>
+        <p>If you'd like to hire me to build you a website, or for any web development/software engineering needs you might have, please don't hesitate to get in touch!</p>
+        <p>You can email me at crowanmiller@gmail.com</p>
+      </div>
+      <div class="hero-image">
+        <figure>
+          <img
+            src="me-using-a-computer.gif"
+            alt="A goblin at a control panel pressing various buttons. The caption reads 'I'm using a computer'."
+          />
+          <figcaption>It took me longer to make this gif than it took to make the website</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="experience">
+      <p class="experience-label">Work Experience</p>
+      <ul class="experience-list">
+        <li>
+          <span class="role">Freelance Web Developer</span>
+          <span class="arrow">→</span>
+          <span class="company">Me</span><span class="year">, 2024–now</span>
+        </li>
+        <li>
+          <span class="role">Full-Stack Software Engineer</span>
+          <span class="arrow">→</span>
+          <span class="company">Bleep-bloop</span><span class="year">, 2020–2024</span>
+        </li>
+        <li>
+          <span class="role">Software Developer</span>
+          <span class="arrow">→</span>
+          <span class="company">Computers</span><span class="year">, 2018–2020</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+</body>
+</html>
